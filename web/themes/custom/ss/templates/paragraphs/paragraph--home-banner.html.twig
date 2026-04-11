@@ -1,0 +1,22 @@
+<div class="banner-slide">
+	<div class="banner-image">
+		{% set media_entity = content.field_home_banner_image %}
+		{% if media_entity %}
+			{% set image_url = file_url(media_entity['#items'].entity.field_media_image.entity.fileuri) %}
+			<img class="home-bg" src="{{ image_url }}" alt="{{ content.field_title|render|striptags }}">
+		{% endif %}
+	</div>
+	<div class="banner-overlay"></div>
+	<div class="banner-content">
+		<div class="banner-container">
+			<div class="banner-inner">
+				<h1 class="banner-title">{{ content.field_title }}</h1>
+				{{ content.field_body }}
+				<div class="banner-buttons">
+					<div class="primary-btn-wrapper">{{ content.field_button }}</div>
+					<div class="secondary-btn-wrapper">{{ content.field_button_1 }}</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

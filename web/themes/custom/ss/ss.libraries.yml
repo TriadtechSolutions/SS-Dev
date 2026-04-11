@@ -6,6 +6,9 @@ global-styling:
     component:
       css/style.css: {}
       css/colors.css: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
 bootstrap:
   js:
     /libraries/popperjs/dist/umd/popper.min.js: { weight: -19 }
@@ -32,3 +35,13 @@ color.preview:
     color/preview.js: {}
   dependencies:
     - color/drupal.color
+homepage:
+  version: VERSION
+  css:
+    theme:
+      css/homepage.css: {}
+  js:
+    js/homepage.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal

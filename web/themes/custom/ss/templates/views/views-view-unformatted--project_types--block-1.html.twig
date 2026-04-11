@@ -1,0 +1,10 @@
+{% if title %}
+	<h2 class="view-group-title">{{ title }}</h2>
+{% endif %}
+<div class="project-grid">
+	{% for row in rows %}
+		<div class="project-grid-item">
+			{{ row.content }}
+		</div>
+	{% endfor %}
+</div>

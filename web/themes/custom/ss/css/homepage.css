@@ -1,0 +1,990 @@
+/* --- Home Banner Slider --- */
+.home-banner-slider {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    height: 100vh;
+    overflow: hidden;
+    background: #000;
+}
+
+
+.slider-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.banner-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.banner-slide.active {
+    opacity: 1;
+    z-index: 2;
+    pointer-events: auto;
+}
+
+
+.banner-slide .banner-image,
+.banner-slide .banner-image img,
+.banner-slide .home-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3));
+    z-index: 2;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+}
+
+.banner-inner {
+    max-width: 1400px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+}
+
+.banner-slide.active .banner-inner {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.banner-title {
+    font-size: clamp(1.8rem, 4.4vw, 5rem);
+    font-weight: 800;
+    margin-bottom: 25px;
+    line-height: 1.2;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+}
+
+.banner-inner .field--name-field-body {
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+    margin-bottom: 50px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+    letter-spacing: 0.5px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (max-width: 1200px) {
+    .banner-title {
+        white-space: normal;
+        font-size: clamp(1.8rem, 6vw, 3.5rem);
+    }
+}
+
+@media (max-width: 768px) {
+    .banner-title {
+        font-size: clamp(2.2rem, 10vw, 3.5rem) !important;
+        margin-bottom: 15px;
+    }
+
+    .banner-inner .field--name-field-body {
+        font-size: clamp(1.4rem, 5vw, 1.6rem) !important;
+        margin-bottom: 35px;
+        padding: 0 10px;
+    }
+}
+
+
+
+.banner-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* --- Theme Buttons --- */
+.primary-btn-wrapper a,
+.secondary-btn-wrapper a,
+.banner-buttons .field--name-field-button a,
+.banner-buttons .field--name-field-button-1 a,
+.banner-buttons a.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 36px;
+    border-radius: 50px !important;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    text-transform: capitalize;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: auto !important;
+    height: auto !important;
+    font-family: 'Outfit', sans-serif;
+}
+
+.primary-btn-wrapper a,
+.banner-buttons .field--name-field-button a {
+    background-color: #0077c2 !important;
+    color: #fff !important;
+    border: 2px solid #0077c2 !important;
+}
+
+.primary-btn-wrapper a:hover {
+    background-color: #005fa3 !important;
+    border-color: #005fa3 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 119, 194, 0.4);
+}
+
+.secondary-btn-wrapper a,
+.banner-buttons .field--name-field-button-1 a {
+    background-color: #00b894 !important;
+    color: #fff !important;
+    border: 2px solid #00b894 !important;
+}
+
+.secondary-btn-wrapper a:hover {
+    background-color: #00a884 !important;
+    border-color: #00a884 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 184, 148, 0.4);
+}
+
+
+/* --- Slider Dots --- */
+.slider-dots {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: 12px;
+}
+
+.slider-dot {
+    width: 30px;
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.slider-dot.active {
+    background-color: #fff;
+    width: 50px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .banner-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .banner-buttons a {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    #page-wrapper {
+        margin-top: 0;
+    }
+}
+
+/* --- Who We Are Section --- */
+.who-we-are-section {
+    padding: 120px 0;
+    /* More top/bottom spacing for premium feel */
+    background-color: #f6faff;
+    /* Light grey/blue background */
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    position: relative;
+    overflow: hidden;
+}
+
+.who-we-are-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    /* Restored side padding for screens < 1440px */
+
+    display: flex;
+    align-items: stretch;
+    /* Both columns match in height */
+    gap: 70px;
+}
+
+
+.who-we-are-image {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Force all Drupal intermediate wrappers to take 100% height */
+/* Force all Drupal intermediate wrappers to take 100% height and flex */
+.who-we-are-image-wrapper,
+.who-we-are-image .field,
+.who-we-are-image .field__items,
+.who-we-are-image .field__item,
+.who-we-are-image .contextual-region {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin: 0;
+}
+
+
+.who-we-are-image img {
+    width: 100%;
+    height: 100%;
+    flex: 1;
+    /* Force image to fill available flex space */
+    object-fit: cover;
+    /* Mantain ratio */
+    border-radius: 35px;
+
+    /* Softer rounded corners */
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.1);
+    /* Polished soft shadow */
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+    margin: 0;
+}
+
+.who-we-are-image img:hover {
+    transform: translateY(-8px) scale(1.02);
+    /* Premium hover effect */
+}
+
+
+.who-we-are-content {
+    flex: 1;
+    /* Equal weight for image and content */
+}
+
+
+.who-we-are-content .field--name-field-title {
+    font-size: clamp(2.2rem, 4.5vw, 2.5rem);
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 25px;
+    line-height: 1.1;
+    display: block;
+}
+
+.who-we-are-content .field--name-field-description p {
+    font-size: 17px;
+    line-height: 1.5;
+    /* Better line spacing */
+    color: #444;
+    font-weight: 400;
+    margin-bottom: 25px;
+    max-width: 620px;
+    /* Narrower readable width */
+}
+
+/* --- Features Grid --- */
+.features-grid .field--name-field-paragraph-reference {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 60px;
+    /* Better grid spacing */
+    margin: 20px 0;
+}
+
+.feature-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    /* Keeps the text aligned perfectly */
+}
+
+.feature-icon-box {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;
+    /* Aligns with first line of title */
+}
+
+.feature-icon-box svg {
+    width: 100%;
+    height: 100%;
+}
+
+.feature-text-box h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 5px;
+    line-height: 1.3;
+}
+
+.feature-text-box .feature-subtitle {
+    font-size: 14.5px;
+    color: #666;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+/* Exposed Filters - Pills Styling */
+.view-filters {
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.view-filters form {
+    display: flex;
+    justify-content: center;
+}
+
+.view-filters .bef-links ul {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.view-filters .bef-links li {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.view-filters .bef-link {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 1px solid #e2e8f0;
+    border-radius: 100px;
+    /* Perfect pill shape */
+    text-decoration: none !important;
+    color: #4a5568 !important;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    white-space: nowrap;
+}
+
+.view-filters .bef-link--selected {
+    background-color: #0066b2 !important;
+    color: #ffffff !important;
+    border-color: #0066b2 !important;
+    box-shadow: 0 4px 15px rgba(0, 102, 178, 0.25);
+}
+
+.view-filters .bef-link:hover:not(.bef-link--selected) {
+    background-color: #f8fafc;
+    border-color: #0066b2;
+    color: #0066b2 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Hide the hidden apply button if any */
+.view-filters .form-actions {
+    display: none !important;
+}
+
+/* --- CTA Button --- */
+.who-we-are-content .field--name-field-button a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 55px;
+    /* Better padding */
+    background-color: #0077c2;
+    color: #fff;
+    border-radius: 60px;
+    /* Softer rounded corners */
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(0, 119, 194, 0.2);
+    /* Slight shadow */
+    width: auto !important;
+    height: auto !important;
+    border: none !important;
+}
+
+.who-we-are-content .field--name-field-button a:hover {
+    background-color: #005fa3;
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0, 119, 194, 0.3);
+    color: #fff;
+    border: none !important;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1100px) {
+    .who-we-are-container {
+        flex-direction: column;
+        gap: 60px;
+        text-align: left;
+    }
+
+    .who-we-are-image img {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .who-we-are-section {
+        padding: 80px 0;
+    }
+
+    .who-we-are-container {
+        padding: 0 30px;
+    }
+
+    .features-grid .field--name-field-paragraph-reference,
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+/* --- Achievements / Statistics Section --- */
+.achievements-section {
+    background-color: #0d5c9e;
+    /* Deep blue background as requested */
+    padding: 100px 0;
+    /* Large vertical padding */
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    position: relative;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+.achievements-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* Grid layout: 4 columns for desktop */
+.achievements-grid .field--name-field-paragraph-reference {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    text-align: center;
+}
+
+/* Ensure child items are positioned correctly */
+.achievement-item {
+    transition: transform 0.3s ease;
+    cursor: default;
+}
+
+.achievement-item:hover {
+    transform: translateY(-5px) scale(1.05);
+    /* Subtle scale effect */
+}
+
+.achievement-number {
+    font-size: clamp(48px, 6vw, 64px);
+    /* Responsive font size matching 48px-64px */
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 15px;
+    font-family: 'Outfit', sans-serif;
+}
+
+.achievement-label {
+    font-size: clamp(14px, 1.5vw, 16px);
+    /* Label size 14px-16px */
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    /* Slightly faded white for hierarchy */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.achievement-label p {
+    color: rgba(255, 255, 255, 0.85) !important;
+    margin: 0;
+}
+
+/* Responsive adjustment for tablets: 2 columns */
+@media (max-width: 991px) {
+    .achievements-grid .field--name-field-paragraph-reference {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Responsive adjustment for mobile: 1 column */
+@media (max-width: 767px) {
+    .achievements-section {
+        padding: 60px 0;
+    }
+
+    .achievements-grid .field--name-field-paragraph-reference {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .achievement-number {
+        font-size: 48px;
+    }
+}
+
+/* --- Our Prime Clients Section --- */
+.clients-section {
+    padding: 100px 0;
+    background-color: #f8fbff;
+    /* Very light subtle background */
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    position: relative;
+    overflow: hidden;
+}
+
+.clients-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.clients-header-wrapper {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.clients-title .field--name-field-title,
+.clients-title h2 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    color: #1a1e26;
+    font-weight: 800;
+    margin-bottom: 5px !important;
+    font-family: 'Outfit', sans-serif;
+}
+
+.clients-subtitle,
+.clients-subtitle .field--name-field-body {
+    font-size: 17.5px;
+    color: #555;
+    font-weight: 400;
+}
+
+.clients-subtitle p {
+    color: #666;
+    margin: 0;
+}
+
+/* Grid layout for the client cards */
+.clients-grid-container .field__items {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 25px !important;
+    width: 100%;
+}
+
+/* Individual client card styling */
+.clients-grid-container .field__item {
+    background: #ffffff;
+    border: 1px solid #eef1f5;
+    border-radius: 12px;
+    padding: 24px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 600;
+    color: #333;
+    font-size: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+    min-height: 80px;
+    cursor: default;
+}
+
+.clients-grid-container .field__item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    /* Stronger shadow on hover */
+    border-color: #0077c2;
+    /* Subtle blue tint */
+    color: #0077c2;
+}
+
+/* Responsive adjustment for tablets: 3 columns */
+@media (max-width: 991px) {
+    .clients-grid-container .field__items {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+/* Responsive adjustment for mobile: 2 columns */
+@media (max-width: 600px) {
+    .clients-grid-container .field__items {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 15px !important;
+        /* Slightly tighter gap for mobile screens */
+    }
+
+    .clients-grid-container .field__item {
+        padding: 15px 10px;
+        font-size: 14px;
+        min-height: 60px;
+    }
+
+    .clients-section {
+        padding: 60px 0;
+    }
+}
+
+/* --- Customer Testimonials Section --- */
+.testimonials-section {
+    padding: 100px 0;
+    background-color: #ffffff;
+    /* Consistent light background */
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    position: relative;
+    overflow: hidden;
+}
+
+.testimonials-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.testimonials-header-box {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.testimonials-title .field--name-field-title,
+.testimonials-title h2 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    color: #1a1e26;
+    font-weight: 800;
+    margin-bottom: 5px !important;
+}
+
+.testimonials-subtitle,
+.testimonials-subtitle .field--name-field-body {
+    font-size: 17.5px;
+    color: #666;
+}
+
+/* Slider Track and Layout */
+.testimonials-slider-wrapper {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Force 4-column row for Desktop (using field wrapper) */
+.testimonials-slider-track .field--name-field-paragraph-reference {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 30px;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.testimonials-slider-track .field__item {
+    flex: 0 0 calc(25% - 22.5px);
+    /* DEFAULT: 4 items in a row */
+    min-width: 0;
+}
+
+/* Testimonial Card Styling */
+.testimonial-card {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #eef1f5;
+    padding: 40px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+.testimonial-stars {
+    margin-bottom: 20px;
+}
+
+.testimonial-stars .star {
+    color: #ffcc00;
+    font-size: 20px;
+    margin-right: 2px;
+}
+
+.testimonial-text {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #444;
+    margin-bottom: 25px;
+    font-style: italic;
+    flex-grow: 1;
+}
+
+.testimonial-text .quote {
+    color: #0d5c9e;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 0;
+    margin: 0 5px;
+}
+
+.testimonial-divider {
+    border: none;
+    border-top: 1px solid #eef1f5;
+    margin: 0 0 20px 0;
+}
+
+.testimonial-name .field--name-field-title,
+.testimonial-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 4px !important;
+}
+
+.testimonial-location .field--name-field-subtitle,
+.testimonial-location {
+    font-size: 14px;
+    color: #888;
+    font-weight: 500;
+}
+
+/* Slider Controls */
+.testimonials-controls {
+    display: none;
+    /* Only visible on tablet/mobile */
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.testimonials-dots {
+    display: flex;
+    gap: 12px;
+}
+
+.testimonials-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ddd;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.testimonials-dot.active {
+    background-color: #0d5c9e;
+}
+
+/* Responsive Logic */
+@media (max-width: 1199px) {
+    .testimonials-slider-track .field__item {
+        flex: 0 0 calc(50% - 15px);
+        /* Tablet: 2 items per view */
+    }
+
+    .testimonials-controls {
+        display: flex;
+    }
+}
+
+@media (max-width: 767px) {
+    .testimonials-slider-track .field__item {
+        flex: 0 0 100%;
+        /* Mobile: 1 item per view */
+    }
+
+    .testimonial-card {
+        padding: 30px;
+    }
+}
+
+/* --- Service & Support CTA Section --- */
+.service-support-cta {
+    padding: 120px 0;
+    background: linear-gradient(135deg, #1ebba3 0%, #18a68f 100%);
+    /* Vibrant Teal Gradient */
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    position: relative;
+    overflow: hidden;
+    color: #ffffff;
+    text-align: center;
+}
+
+.service-support-cta .cta-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.service-support-cta .cta-title-box .field--name-field-title,
+.service-support-cta .cta-title-box h2 {
+    font-size: clamp(2.2rem, 5vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px !important;
+    font-family: 'Outfit', sans-serif;
+}
+
+.service-support-cta .cta-subtitle-box {
+    margin-bottom: 45px;
+}
+
+.service-support-cta .cta-subtitle-box p {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.4;
+}
+
+/* Buttons Wrapper */
+.cta-buttons-wrapper {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Base style for CTA buttons (Drupal Link Fields) */
+/* Unified Button Styling */
+.cta-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 16px 45px !important;
+    border-radius: 60px !important;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.cta-btn:hover {
+    transform: translateY(-6px);
+}
+
+.cta-btn div,
+.cta-btn .field,
+.cta-btn .field__item,
+.cta-btn a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-decoration: none !important;
+    color: inherit !important;
+    width: auto !important;
+}
+
+/* Specific styling for Call Now */
+.call-now-btn {
+    background-color: #ffffff !important;
+    color: #1a1e26 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.call-now-btn .icon {
+    width: 19px;
+    height: 19px;
+    margin-right: 12px;
+    margin-top: -2px;
+    display: flex;
+}
+
+.call-now-btn:hover {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.22);
+}
+
+/* Book Service styling */
+.book-service-btn {
+    background-color: #0d5c9e !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 30px rgba(13, 92, 158, 0.2);
+}
+
+.book-service-btn:hover {
+    box-shadow: 0 15px 40px rgba(13, 92, 158, 0.38);
+    background-color: #0b4e84 !important;
+}
+
+/* Responsive: Tablet / Mobile */
+@media (max-width: 768px) {
+    .service-support-cta {
+        padding: 80px 0;
+    }
+
+    .cta-buttons-wrapper {
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+    }
+
+    .cta-btn a,
+    .cta-btn .field,
+    .cta-btn .field__item {
+        width: 100% !important;
+        text-align: center;
+    }
+}

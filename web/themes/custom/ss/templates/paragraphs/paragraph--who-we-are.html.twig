@@ -1,0 +1,24 @@
+<section class="who-we-are-section">
+	<div class="who-we-are-container">
+		<div class="who-we-are-image">
+			<div class="who-we-are-image-wrapper">
+				{{ content.field_image }}
+			</div>
+		</div>
+		<div class="who-we-are-content">
+			<div class="who-we-are-header">
+				<h2 class="field--name-field-title">{{ content.field_title|render|striptags }}</h2>
+			</div>
+
+			<div class="who-we-are-body">
+				{{ content.field_description }}
+			</div>
+			<div class="features-grid">
+				{{ content.field_paragraph_reference }}
+			</div>
+			<div class="cta-wrapper mt-4">
+				{{ content.field_button }}
+			</div>
+		</div>
+	</div>
+</section>

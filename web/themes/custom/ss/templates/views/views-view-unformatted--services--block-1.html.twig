@@ -1,0 +1,7 @@
+<div class="services-section">
+	{% for row in rows %}
+		<div class="service-row{% if loop.index is even %} service-row--reverse{% endif %} service-fade-in">
+			{{ row.content }}
+		</div>
+	{% endfor %}
+</div>
